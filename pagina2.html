@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Flores para ti</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to top, #fff7d6, #ffecb3);
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Mensaje central */
+.mensaje {
+  position: relative;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 30px 40px;
+  border-radius: 20px;
+  font-size: 1.5em;
+  color: #444;
+  max-width: 80%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Flores */
+.flor {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  animation: caerFlores 8s linear infinite;
+}
+
+/* Pétalos */
+.petalo {
+  position: absolute;
+  width: 20px;
+  height: 40px;
+  background: yellow;
+  border-radius: 50% 50% 0 0;
+  top: 10px;
+  left: 20px;
+}
+
+.petalo:nth-child(1) { transform: rotate(0deg) translateY(0); }
+.petalo:nth-child(2) { transform: rotate(72deg) translateY(0); }
+.petalo:nth-child(3) { transform: rotate(144deg) translateY(0); }
+.petalo:nth-child(4) { transform: rotate(216deg) translateY(0); }
+.petalo:nth-child(5) { transform: rotate(288deg) translateY(0); }
+
+/* Centro de la flor */
+.centro {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: orange;
+  border-radius: 50%;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+}
+
+/* Animación de caída de flores */
+@keyframes caerFlores {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { transform: translateY(110vh) rotate(360deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Corazones */
+.corazon {
+  position: absolute;
+  color: pink;
+  font-size: 2em;
+  animation: caer 8s linear infinite;
+  opacity: 0.8;
+  z-index: 2;
+}
+
+@keyframes caer {
+  0% { transform: translateY(-10vh); opacity: 0; }
+  10% { opacity: 1; }
+  90% { transform: translateY(110vh); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="mensaje">
+🌼 Hoy 21 de septiembre quiero darte este pequeño detalle de flores amarillas.<br>
+Quiero demostrarte que te amo mucho, muchísimo.<br>
+💛 Eres la chica más hermosa del mundo 💛
+</div>
+
+<!-- Flores creadas por JS -->
+<script>
+function crearFlor() {
+  const flor = document.createElement("div");
+  flor.classList.add("flor");
+  flor.style.left = Math.random() * 100 + "vw";
+  flor.style.animationDuration = (6 + Math.random() * 4) + "s";
+
+  // Añadir pétalos
+  for(let i=0;i<5;i++){
+    const petalo = document.createElement("div");
+    petalo.classList.add("petalo");
+    flor.appendChild(petalo);
+  }
+
+  // Añadir centro
+  const centro = document.createElement("div");
+  centro.classList.add("centro");
+  flor.appendChild(centro);
+
+  document.body.appendChild(flor);
+
+  // Eliminar después de terminar animación
+  setTimeout(() => { flor.remove(); }, 10000);
+}
+
+// Crear flores cada 700ms
+setInterval(crearFlor, 700);
+
+// Corazones cayendo
+function crearCorazon() {
+  const corazon = document.createElement("div");
+  corazon.classList.add("corazon");
+  corazon.innerHTML = "💖";
+  corazon.style.left = Math.random() * 100 + "vw";
+  corazon.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(corazon);
+
+  setTimeout(() => { corazon.remove(); }, 10000);
+}
+setInterval(crearCorazon, 500);
+</script>
+
+</body>
+</html>
